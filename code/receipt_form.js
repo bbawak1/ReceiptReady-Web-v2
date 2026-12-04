@@ -124,6 +124,43 @@ function receiptFromForm(fields) {
   return new Receipt(source.vendor, date, amount, category, source.taxRelated === 'on');
 }
 
+/**
+ * Turns an existing receipt into values to pre-fill the edit form.
+ *
+ * @param {Receipt} receipt the receipt being edited
+ * @returns {{vendor: string, date: string, amount: string, category: string, taxRelated: boolean}}
+ *          the values to show on the form
+ */
+function valuesFromReceipt(receipt) {
+  return {
+    vendor: receipt.getVendor(),
+    date: formatDateForInput(receipt.getDate()),
+    amount: receipt.getAmount().toFixed(2),
+    category: receipt.getCategory().name,
+    taxRelated: receipt.isTaxRelated()
+  };
+}
+
+/**
+ * Changes an existing receipt to match submitted form fields. Every field is
+ * checked first, so if any field is not valid the receipt is left unchanged.
+ *
+ * @precondition receipt is a Receipt
+ * @postcondition the receipt matches the fields, or is unchanged if an error is thrown
+ *
+ * @param {Receipt} receipt the receipt to change
+ * @param {object} fields the submitted form fields
+ * @throws {Error} with the message of the first field that is not valid
+ */
+function applyFormToReceipt(receipt, fields) {
+  const updated = receiptFromForm(fields);
+  receipt.setVendor(updated.getVendor());
+  receipt.setDate(updated.getDate());
+  receipt.setAmount(updated.getAmount());
+  receipt.setCategory(updated.getCategory());
+  receipt.setTaxRelated(updated.isTaxRelated());
+}
+
 module.exports = {
   parseDate,
   formatDateForInput,
@@ -131,5 +168,7 @@ module.exports = {
   categoryOptions,
   emptyFormValues,
   valuesFromFields,
-  receiptFromForm
+  receiptFromForm,
+  valuesFromReceipt,
+  applyFormToReceipt
 };

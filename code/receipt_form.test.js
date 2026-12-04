@@ -11,7 +11,9 @@ const {
   categoryOptions,
   emptyFormValues,
   valuesFromFields,
-  receiptFromForm
+  receiptFromForm,
+  valuesFromReceipt,
+  applyFormToReceipt
 } = require('./receipt_form');
 
 function validFields() {
@@ -137,5 +139,42 @@ describe('receiptFromForm', () => {
 
   test('rejects no fields at all', () => {
     expect(() => receiptFromForm(undefined)).toThrow('Vendor is required.');
+  });
+});
+
+describe('valuesFromReceipt', () => {
+  test('gives the values to pre-fill the edit form', () => {
+    expect(valuesFromReceipt(receiptFromForm(validFields()))).toEqual({
+      vendor: 'Staples',
+      date: '2026-11-03',
+      amount: '45.20',
+      category: 'SUPPLIES',
+      taxRelated: true
+    });
+  });
+});
+
+describe('applyFormToReceipt', () => {
+  test('changes every field of the receipt', () => {
+    const receipt = receiptFromForm(validFields());
+    applyFormToReceipt(receipt, {
+      vendor: 'Cafe',
+      date: '2026-12-01',
+      amount: '8',
+      category: 'MEALS'
+    });
+    expect(receipt.getVendor()).toBe('Cafe');
+    expect(receipt.getFormattedDate()).toBe('12/01/2026');
+    expect(receipt.getAmount()).toBe(8);
+    expect(receipt.getCategory()).toBe(Category.MEALS);
+    expect(receipt.isTaxRelated()).toBe(false);
+  });
+
+  test('leaves the receipt unchanged when a field is not valid', () => {
+    const receipt = receiptFromForm(validFields());
+    expect(() => applyFormToReceipt(receipt, { ...validFields(), vendor: 'Cafe', amount: '-3' }))
+      .toThrow('Amount must not be negative.');
+    expect(receipt.getVendor()).toBe('Staples');
+    expect(receipt.getAmount()).toBe(45.2);
   });
 });
