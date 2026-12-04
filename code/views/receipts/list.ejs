@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: title }) %>
+<h1>Receipts</h1>
+<% if (rows.length === 0) { %>
+  <p>No receipts yet. <a href="/receipts/new">Add your first receipt.</a></p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Vendor</th><th>Date</th><th>Amount</th><th>Category</th><th>Tax-related</th></tr>
+    </thead>
+    <tbody>
+      <% rows.forEach(function (row) { %>
+        <tr>
+          <td><%= row.vendor %></td>
+          <td><%= row.date %></td>
+          <td><%= row.amount %></td>
+          <td><%= row.category %></td>
+          <td><%= row.taxRelated %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+<p><a class="button" href="/receipts/new">Add receipt</a></p>
+<%- include('../partials/footer') %>
