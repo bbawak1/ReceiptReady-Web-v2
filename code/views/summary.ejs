@@ -1,0 +1,34 @@
+<%- include('partials/header', { title: title }) %>
+<h1>Spending summary</h1>
+
+<h2>Total per category</h2>
+<table>
+  <thead><tr><th>Category</th><th>Total</th></tr></thead>
+  <tbody>
+    <% summary.categories.forEach(function (category) { %>
+      <tr><td><%= category.name %></td><td><%= category.total %></td></tr>
+    <% }); %>
+  </tbody>
+</table>
+
+<h2>Tax-related total</h2>
+<p><strong><%= summary.taxTotal %></strong></p>
+
+<h2>Total within a date range</h2>
+<% if (summary.error) { %>
+  <div class="error"><%= summary.error %></div>
+<% } %>
+<form method="get" action="/summary">
+  <label for="start">Start date</label>
+  <input type="date" id="start" name="start" value="<%= start %>">
+
+  <label for="end">End date</label>
+  <input type="date" id="end" name="end" value="<%= end %>">
+
+  <button type="submit">Show total</button>
+</form>
+<% if (summary.range) { %>
+  <p>Total from <%= summary.range.start %> to <%= summary.range.end %>:
+    <strong><%= summary.range.total %></strong></p>
+<% } %>
+<%- include('partials/footer') %>
