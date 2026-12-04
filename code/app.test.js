@@ -86,3 +86,62 @@ describe('list and add pages', () => {
     expect(html).toContain('&lt;script&gt;');
   });
 });
+
+describe('edit and delete pages', () => {
+  async function addStaples() {
+    await post('/receipts', VALID_FIELDS);
+  }
+
+  test('the list page has Edit and Delete controls for each receipt', async () => {
+    await addStaples();
+    const html = await (await fetch(baseUrl + '/receipts')).text();
+    expect(html).toContain('/receipts/1/edit');
+    expect(html).toContain('/receipts/1/delete');
+  });
+
+  test('the edit page is pre-filled with the receipt', async () => {
+    await addStaples();
+    const response = await fetch(baseUrl + '/receipts/1/edit');
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(html).toContain('value="Staples"');
+    expect(html).toContain('value="2026-11-03"');
+    expect(html).toContain('value="45.20"');
+    expect(html).toContain('checked');
+  });
+
+  test('saving valid changes updates the receipt', async () => {
+    await addStaples();
+    const response = await post('/receipts/1/edit', {
+      vendor: 'Cafe', date: '2026-12-01', amount: '8', category: 'MEALS'
+    });
+    expect(response.status).toBe(302);
+    const receipt = book.getReceiptById(1);
+    expect(receipt.getVendor()).toBe('Cafe');
+    expect(receipt.getAmount()).toBe(8);
+    expect(receipt.isTaxRelated()).toBe(false);
+  });
+
+  test('saving invalid changes shows the error and keeps the receipt as it was', async () => {
+    await addStaples();
+    const response = await post('/receipts/1/edit', { ...VALID_FIELDS, vendor: '' });
+    const html = await response.text();
+    expect(response.status).toBe(400);
+    expect(html).toContain('Vendor is required.');
+    expect(book.getReceiptById(1).getVendor()).toBe('Staples');
+  });
+
+  test('deleting a receipt removes it', async () => {
+    await addStaples();
+    const response = await post('/receipts/1/delete', {});
+    expect(response.status).toBe(302);
+    expect(book.size()).toBe(0);
+  });
+
+  test('an unknown receipt id gives a 404 page on edit, save, and delete', async () => {
+    expect((await fetch(baseUrl + '/receipts/99/edit')).status).toBe(404);
+    expect((await post('/receipts/99/edit', VALID_FIELDS)).status).toBe(404);
+    expect((await post('/receipts/99/delete', {})).status).toBe(404);
+    expect((await fetch(baseUrl + '/receipts/abc/edit')).status).toBe(404);
+  });
+});

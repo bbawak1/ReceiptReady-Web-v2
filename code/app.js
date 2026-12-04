@@ -15,7 +15,9 @@ const {
   categoryOptions,
   emptyFormValues,
   valuesFromFields,
-  receiptFromForm
+  receiptFromForm,
+  valuesFromReceipt,
+  applyFormToReceipt
 } = require('./receipt_form');
 
 /**
@@ -30,6 +32,25 @@ function addFormModel(values, error) {
     title: 'Add receipt',
     action: '/receipts',
     submitLabel: 'Add receipt',
+    values: values,
+    error: error,
+    categories: categoryOptions()
+  };
+}
+
+/**
+ * Builds the page model for the edit form.
+ *
+ * @param {number} id the id of the receipt being edited
+ * @param {object} values the values to show in the form fields
+ * @param {string|null} error the message to show, or null for none
+ * @returns {object} the model for views/receipts/form.ejs
+ */
+function editFormModel(id, values, error) {
+  return {
+    title: 'Edit receipt',
+    action: '/receipts/' + id + '/edit',
+    submitLabel: 'Save changes',
     values: values,
     error: error,
     categories: categoryOptions()
@@ -68,6 +89,44 @@ function createApp(receiptBook) {
       response.status(400).render('receipts/form',
         addFormModel(valuesFromFields(request.body), error.message));
     }
+  });
+
+  function showNotFound(response) {
+    response.status(404).render('not_found', { title: 'Receipt not found' });
+  }
+
+  app.get('/receipts/:id/edit', (request, response) => {
+    const id = Number(request.params.id);
+    const receipt = receiptBook.getReceiptById(id);
+    if (receipt === null) {
+      showNotFound(response);
+      return;
+    }
+    response.render('receipts/form', editFormModel(id, valuesFromReceipt(receipt), null));
+  });
+
+  app.post('/receipts/:id/edit', (request, response) => {
+    const id = Number(request.params.id);
+    const receipt = receiptBook.getReceiptById(id);
+    if (receipt === null) {
+      showNotFound(response);
+      return;
+    }
+    try {
+      applyFormToReceipt(receipt, request.body);
+      response.redirect('/receipts');
+    } catch (error) {
+      response.status(400).render('receipts/form',
+        editFormModel(id, valuesFromFields(request.body), error.message));
+    }
+  });
+
+  app.post('/receipts/:id/delete', (request, response) => {
+    if (!receiptBook.removeReceipt(Number(request.params.id))) {
+      showNotFound(response);
+      return;
+    }
+    response.redirect('/receipts');
   });
 
   return app;
