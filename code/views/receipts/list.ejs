@@ -5,7 +5,7 @@
 <% } else { %>
   <table>
     <thead>
-      <tr><th>Vendor</th><th>Date</th><th>Amount</th><th>Category</th><th>Tax-related</th></tr>
+      <tr><th>Vendor</th><th>Date</th><th>Amount</th><th>Category</th><th>Tax-related</th><th>Actions</th></tr>
     </thead>
     <tbody>
       <% rows.forEach(function (row) { %>
@@ -15,6 +15,13 @@
           <td><%= row.amount %></td>
           <td><%= row.category %></td>
           <td><%= row.taxRelated %></td>
+          <td>
+            <a href="/receipts/<%= row.id %>/edit">Edit</a>
+            <form class="inline" method="post" action="/receipts/<%= row.id %>/delete"
+                  onsubmit="return confirm('Delete this receipt?');">
+              <button type="submit" class="link-button">Delete</button>
+            </form>
+          </td>
         </tr>
       <% }); %>
     </tbody>
