@@ -23,7 +23,7 @@ This backlog lists the tasks for the single sprint that builds the MVP. Each fea
 | F2 | `feature/receipt-book` | Receipt book: add, remove, and list receipts | View my list of receipt entries; delete a receipt entry | Done |
 | F3 | `feature/receipt-summary` | Summary calculations: totals by category, by date range, and tax-related | View total per category; view total within a date range; view tax-related total | Done |
 | F4 | `feature/list-and-add-pages` | Receipt list page and add page, with routes and views | Add a receipt entry; view my list of receipt entries | Done |
-| F5 | `feature/edit-and-delete` | Edit page and delete action | Edit the details of a receipt entry; delete a receipt entry | To do |
+| F5 | `feature/edit-and-delete` | Edit page and delete action | Edit the details of a receipt entry; delete a receipt entry | Done |
 | F6 | `feature/summary-page` | Summary page with category totals, date range form, and tax total | View total per category; view total within a date range; view tax-related total | To do |
 | F7 | `feature/deploy-azure` | Deployment workflow to Azure App Service | Required by the assignment (not a user story) | To do |
 
