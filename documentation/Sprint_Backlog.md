@@ -10,16 +10,16 @@ This backlog lists the tasks for the single sprint that builds the MVP. Each fea
 |---|---|---|
 | S1 | Create the repository with documentation | Done |
 | S2 | Add product and sprint backlog documents | Done |
-| S3 | Create the base Node.js project (`code/`) | To do |
-| S4 | Add the CI workflow (`.github/workflows/ci.yml`) | To do |
-| S5 | Create the `release` branch and make `dev` the default branch | To do |
-| S6 | Turn on branch protection for `dev` and `release` | To do |
+| S3 | Create the base Node.js project (`code/`) | Done |
+| S4 | Add the CI workflow (`.github/workflows/ci.yml`) | Done |
+| S5 | Create the `release` branch and make `dev` the default branch | Done |
+| S6 | Turn on branch protection for `dev` and `release` | Done |
 
 ## Feature tasks
 
 | # | Branch | Task | User stories covered | Status |
 |---|---|---|---|---|
-| F1 | `feature/category-and-receipt` | Receipt model with validation, amount parsing, and formatting; category list | Add a receipt entry; assign a category; mark as tax-related | To do |
+| F1 | `feature/category-and-receipt` | Receipt model with validation, amount parsing, and formatting; category list | Add a receipt entry; assign a category; mark as tax-related | Done |
 | F2 | `feature/receipt-book` | Receipt book: add, remove, and list receipts | View my list of receipt entries; delete a receipt entry | To do |
 | F3 | `feature/receipt-summary` | Summary calculations: totals by category, by date range, and tax-related | View total per category; view total within a date range; view tax-related total | To do |
 | F4 | `feature/list-and-add-pages` | Receipt list page and add page, with routes and views | Add a receipt entry; view my list of receipt entries | To do |
