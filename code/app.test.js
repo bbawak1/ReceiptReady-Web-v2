@@ -145,3 +145,40 @@ describe('edit and delete pages', () => {
     expect((await fetch(baseUrl + '/receipts/abc/edit')).status).toBe(404);
   });
 });
+
+describe('summary page', () => {
+  async function addReceipts() {
+    await post('/receipts', VALID_FIELDS);
+    await post('/receipts', {
+      vendor: 'Cafe', date: '2026-11-10', amount: '8', category: 'MEALS'
+    });
+  }
+
+  test('shows totals per category and the tax-related total', async () => {
+    await addReceipts();
+    const response = await fetch(baseUrl + '/summary');
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(html).toContain('Total per category');
+    expect(html).toContain('$45.20');
+    expect(html).toContain('$8.00');
+    expect(html).toContain('Tax-related total');
+  });
+
+  test('shows the total for a date range', async () => {
+    await addReceipts();
+    const html = await (await fetch(baseUrl + '/summary?start=2026-11-01&end=2026-11-05')).text();
+    expect(html).toContain('Total from 2026-11-01 to 2026-11-05');
+    expect(html).toContain('$45.20');
+  });
+
+  test('shows an error when the start date is after the end date', async () => {
+    const html = await (await fetch(baseUrl + '/summary?start=2026-12-01&end=2026-11-01')).text();
+    expect(html).toContain('Start date must not be after the end date.');
+  });
+
+  test('the navigation bar links to the summary page', async () => {
+    const html = await (await fetch(baseUrl + '/receipts')).text();
+    expect(html).toContain('href="/summary"');
+  });
+});

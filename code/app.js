@@ -11,6 +11,7 @@ const path = require('path');
 const express = require('express');
 const ReceiptBook = require('./receipt_book');
 const { toRows } = require('./receipt_rows');
+const { buildSummary } = require('./summary_page');
 const {
   categoryOptions,
   emptyFormValues,
@@ -127,6 +128,17 @@ function createApp(receiptBook) {
       return;
     }
     response.redirect('/receipts');
+  });
+
+  app.get('/summary', (request, response) => {
+    const start = request.query.start || '';
+    const end = request.query.end || '';
+    response.render('summary', {
+      title: 'Summary',
+      summary: buildSummary(receiptBook, start, end),
+      start: start,
+      end: end
+    });
   });
 
   return app;
