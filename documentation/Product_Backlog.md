@@ -30,12 +30,10 @@ Priorities were updated based on the Lab 2 proposal feedback to focus on editing
 
 ## MVP Scope
 
-The MVP includes all priority 1 and 2 user stories, implemented as a JavaFX application with three windows:
+The MVP includes all priority 1 and 2 user stories, implemented as a Node.js web application with these pages:
 
-- **Receipt List window:** shows all receipt entries and provides Add, Edit, Delete, and View Summary actions.
-- **Receipt Details window:** used to add a new receipt entry or edit an existing one (vendor, date, amount, category, tax-related).
-- **Spending Summary window:** shows total spending for each category, total spending within a selected date range, and the total of tax-related receipt entries.
+- **Receipt List page:** shows all receipt entries and provides Add, Edit, Delete, and View Summary actions.
+- **Add and Edit pages:** a form to add a new receipt entry or edit an existing one (vendor, date, amount, category, tax-related).
+- **Summary page:** shows total spending for each category, total spending within a selected date range, and the total of tax-related receipt entries.
 
 Priority 3 through 5 user stories are outside the MVP.
-
-See `Wireframe_and_Class_Diagram.png` for the window layouts, navigation between windows, and the partial class diagram.
