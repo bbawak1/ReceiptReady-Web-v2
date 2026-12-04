@@ -1,0 +1,35 @@
+# Deploys the ReceiptReady web app to Azure App Service.
+# Runs when the release branch receives a push (that is, when a PR into release is merged),
+# or when started by hand from the Actions tab.
+#
+# Needs the repository secret AZURE_WEBAPP_PUBLISH_PROFILE (the Web App's publish profile).
+#
+# AI assistance: drafted with Cursor (Claude); reviewed by Bernard Bawak.
+name: Deploy to Azure
+
+on:
+  push:
+    branches: [ "release" ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22.x'
+
+    - name: Install production dependencies
+      run: npm ci --omit=dev
+      working-directory: code
+
+    - name: Deploy to Azure Web App
+      uses: azure/webapps-deploy@v3
+      with:
+        app-name: receiptready-web-bbawak1
+        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        package: code
